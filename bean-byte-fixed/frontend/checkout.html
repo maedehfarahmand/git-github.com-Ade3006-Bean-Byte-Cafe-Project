@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Bean Byte Café</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <h1>Bean Byte Café</h1>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                <li><a href="#" id="auth-link">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="checkout-section">
+        <h2>Checkout</h2>
+        
+        <div class="checkout-container">
+            <div class="checkout-form">
+                <h3>Shipping Information</h3>
+                <input type="text" id="full-name" placeholder="Full Name" required>
+                <input type="text" id="address" placeholder="Address" required>
+                <input type="text" id="city" placeholder="City" required>
+                <input type="text" id="postal-code" placeholder="Postal Code" required>
+                <input type="tel" id="phone" placeholder="Phone Number" required>
+
+                <h3>Payment Information</h3>
+                <div id="card-element"></div>
+                <div id="card-errors"></div>
+
+                <button onclick="placeOrder()" class="btn-primary">Place Order</button>
+            </div>
+
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div id="order-items"></div>
+                <p>Total: $<span id="order-total">0.00</span></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Bean Byte Café</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>
